@@ -1,0 +1,15 @@
+version: "3.8"
+services:
+  db:
+    image: postgres:latest
+    container_name: data_warehouse
+    restart: always
+    environment:
+      POSTGRES_PASSWORD: admin
+      POSTGRES_USER: admin
+      POSTGRES_DB: my_warehouse
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./data_postgres:/var/lib/postgresql
+      - ./data:/data_files
