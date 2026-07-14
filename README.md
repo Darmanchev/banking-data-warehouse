@@ -1,39 +1,55 @@
-# 🏦 Banking Data Warehouse
+# Banking Data Warehouse
 
-![SQL](https://img.shields.io/badge/SQL-025E8C?style=for-the-badge&logo=postgresql&logoColor=white)
-![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white)
-![Data Engineering](https://img.shields.io/badge/Data%20Engineering-FF9900?style=for-the-badge)
+This project is a small banking data warehouse built only with PostgreSQL and SQL scripts. I made it to understand the full path from raw files to an analytical model instead of loading an already cleaned dataset into a dashboard.
 
-A project focused on creating an analytical Data Warehouse for the banking sector, built upon ETL process concepts and multidimensional modeling.
+## Pipeline
 
-## 💡 About the Project
+```text
+.asc source files -> raw tables -> staging tables -> star schema -> business query
+```
 
-The goal of this project is to develop a fully functional data warehouse that ingests "raw" banking transactions, client records, account details, and loan data. This data is then cleansed, transformed, and structured into a Star Schema, enabling convenient and fast business analysis.
+The scripts are intentionally split by stage:
 
-## 🚀 Development Stages (ETL Process)
+1. `01_create_tables.sql` creates text-based raw tables.
+2. `02_insert_raw_data.sql` loads the source files with PostgreSQL `COPY`.
+3. `03_transformation_stg.sql` converts important fields to numeric types.
+4. `04_star_schema.sql` creates date, client, account and district dimensions plus transaction, loan, card and order facts.
+5. `05_business_analysis.sql` segments clients using loans, spending and average balance.
 
-The project is broken down into logical SQL scripts that replicate a classic data processing pipeline:
+## Why PostgreSQL and a star schema
 
-1. **`01_create_tables.sql`** — Creating the table structures to receive raw data.
-2. **`02_insert_raw_data.sql`** — Loading initial data (`.asc` files from the `data/` folder) into the database.
-3. **`03_transformation_stg.sql`** — Data cleansing, filtering, and transformation (Staging layer).
-4. **`04_star_schema.sql`** — Building the analytical warehouse using a "Star Schema" (creating Fact and Dimension tables).
-5. **`05_business_analysis.sql`** — A set of SQL queries to extract business metrics (e.g., loan analysis, client transaction activity).
+I chose PostgreSQL because `COPY`, date functions, type casting and SQL transformations were enough for the complete exercise. Docker removes the need to install and configure a database manually. A star schema keeps reporting queries understandable and separates descriptive attributes from measurable events.
 
-## ⚙️ How to Run
+The hardest part was that the source format is not analysis-ready. Dates are encoded as `YYMMDD`, numeric values arrive as text, some values use `?` for missing data, and the birth-number format also contains gender information. I kept raw tables unchanged first, then performed conversions in staging and dimension scripts so errors were easier to find.
 
-The project uses Docker for quick database deployment.
+## Run the project
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/Darmanchev/banking-data-warehouse.git
-   cd banking-data-warehouse
-   ```
-2. Spin up the database infrastructure via Docker Compose:
-   ```bash
-   docker-compose up -d
-   ```
-3. Execute the SQL scripts from the `sql/` folder in the specified order to deploy the DWH and perform analysis.
+Requirements: Docker with Compose.
 
----
-*This project demonstrates skills in building data warehouse architectures and a deep understanding of SQL.* 📊
+```bash
+git clone https://github.com/Darmanchev/banking-data-warehouse.git
+cd banking-data-warehouse
+docker compose up -d
+```
+
+After PostgreSQL is ready, execute the scripts in order:
+
+```bash
+docker compose exec -T db psql -U admin -d my_warehouse < sql/01_create_tables.sql
+docker compose exec -T db psql -U admin -d my_warehouse < sql/02_insert_raw_data.sql
+docker compose exec -T db psql -U admin -d my_warehouse < sql/03_transformation_stg.sql
+docker compose exec -T db psql -U admin -d my_warehouse < sql/04_star_schema.sql
+docker compose exec -T db psql -U admin -d my_warehouse < sql/05_business_analysis.sql
+```
+
+Open an interactive SQL shell with:
+
+```bash
+docker compose exec db psql -U admin -d my_warehouse
+```
+
+Stop the database with `docker compose down`.
+
+## Current status and next steps
+
+The repository demonstrates the complete raw-to-reporting flow, but it is still a course-project pipeline. The scripts are not idempotent, most warehouse foreign keys and quality checks are missing, and orchestration is manual. My next steps would be repeatable rebuild scripts, row-count and null checks, indexes, explicit constraints, incremental loads and a small BI dashboard on top of the fact tables.
