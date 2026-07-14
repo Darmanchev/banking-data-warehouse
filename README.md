@@ -1,18 +1,39 @@
-# Banking Data Warehouse & Customer Scoring (PKDD'99)
+# 🏦 Banking Data Warehouse
 
-## 📌 Project Overview
-This project implements a complete **End-to-End Data Warehouse** solution using PostgreSQL and Docker. 
-The goal is to transform raw banking data (Berka Dataset) into a **Star Schema** to analyze customer behavior and credit risks.
+![SQL](https://img.shields.io/badge/SQL-025E8C?style=for-the-badge&logo=postgresql&logoColor=white)
+![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white)
+![Data Engineering](https://img.shields.io/badge/Data%20Engineering-FF9900?style=for-the-badge)
 
-## 🏗 Architecture
-The data pipeline follows the **Medallion-like architecture**:
-1. **Landing Zone (Raw):** Initial data ingestion from `.asc` files.
-2. **Staging Area (STG):** Data cleaning, type casting (casting strings to Numeric/Date), and handling missing values.
-3. **Core Layer (DWH):** Implementation of a **Kimball Star Schema** with Fact and Dimension tables.
+Проект создания аналитического хранилища данных (Data Warehouse) для банковской сферы на основе концепций ETL-процессов и многомерного моделирования. 
 
-## 🚀 How to Run
-1. Clone the repository.
-2. Place the source files in the `/data` folder.
-3. Run the environment:
+## 💡 О проекте
+
+Цель данного проекта — разработать полноценное хранилище данных, в которое загружаются «сырые» банковские транзакции, данные о клиентах, счетах и кредитах. В дальнейшем эти данные очищаются, преобразуются и структурируются в виде схемы "звезда" (Star Schema) для проведения удобного и быстрого бизнес-анализа.
+
+## 🚀 Этапы создания (ETL-процесс)
+
+Проект разбит на логические SQL-скрипты, повторяющие классический пайплайн обработки данных:
+
+1. **`01_create_tables.sql`** — Создание структуры таблиц для приема сырых данных.
+2. **`02_insert_raw_data.sql`** — Загрузка исходных данных (`.asc` файлов из папки `data/`) в базу данных.
+3. **`03_transformation_stg.sql`** — Очистка, фильтрация и трансформация данных (Staging layer).
+4. **`04_star_schema.sql`** — Построение аналитического хранилища в виде "Схемы Звезды" (создание таблиц фактов и измерений - Fact & Dimension tables).
+5. **`05_business_analysis.sql`** — Набор SQL-запросов для получения бизнес-метрик (например, анализ кредитов, транзакционной активности клиентов).
+
+## ⚙️ Запуск проекта
+
+Проект использует Docker для быстрого развертывания базы данных.
+
+1. Клонируйте репозиторий:
+   ```bash
+   git clone https://github.com/Darmanchev/banking-data-warehouse.git
+   cd banking-data-warehouse
+   ```
+2. Поднимите инфраструктуру базы данных через Docker Compose:
    ```bash
    docker-compose up -d
+   ```
+3. Выполните SQL-скрипты из папки `sql/` в указанном порядке для развертывания DWH и проведения анализа.
+
+---
+*Проект демонстрирует навыки построения архитектуры хранилищ данных и глубокое понимание SQL.* 📊
