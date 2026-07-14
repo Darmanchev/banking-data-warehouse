@@ -4,36 +4,36 @@
 ![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white)
 ![Data Engineering](https://img.shields.io/badge/Data%20Engineering-FF9900?style=for-the-badge)
 
-Проект создания аналитического хранилища данных (Data Warehouse) для банковской сферы на основе концепций ETL-процессов и многомерного моделирования. 
+A project focused on creating an analytical Data Warehouse for the banking sector, built upon ETL process concepts and multidimensional modeling.
 
-## 💡 О проекте
+## 💡 About the Project
 
-Цель данного проекта — разработать полноценное хранилище данных, в которое загружаются «сырые» банковские транзакции, данные о клиентах, счетах и кредитах. В дальнейшем эти данные очищаются, преобразуются и структурируются в виде схемы "звезда" (Star Schema) для проведения удобного и быстрого бизнес-анализа.
+The goal of this project is to develop a fully functional data warehouse that ingests "raw" banking transactions, client records, account details, and loan data. This data is then cleansed, transformed, and structured into a Star Schema, enabling convenient and fast business analysis.
 
-## 🚀 Этапы создания (ETL-процесс)
+## 🚀 Development Stages (ETL Process)
 
-Проект разбит на логические SQL-скрипты, повторяющие классический пайплайн обработки данных:
+The project is broken down into logical SQL scripts that replicate a classic data processing pipeline:
 
-1. **`01_create_tables.sql`** — Создание структуры таблиц для приема сырых данных.
-2. **`02_insert_raw_data.sql`** — Загрузка исходных данных (`.asc` файлов из папки `data/`) в базу данных.
-3. **`03_transformation_stg.sql`** — Очистка, фильтрация и трансформация данных (Staging layer).
-4. **`04_star_schema.sql`** — Построение аналитического хранилища в виде "Схемы Звезды" (создание таблиц фактов и измерений - Fact & Dimension tables).
-5. **`05_business_analysis.sql`** — Набор SQL-запросов для получения бизнес-метрик (например, анализ кредитов, транзакционной активности клиентов).
+1. **`01_create_tables.sql`** — Creating the table structures to receive raw data.
+2. **`02_insert_raw_data.sql`** — Loading initial data (`.asc` files from the `data/` folder) into the database.
+3. **`03_transformation_stg.sql`** — Data cleansing, filtering, and transformation (Staging layer).
+4. **`04_star_schema.sql`** — Building the analytical warehouse using a "Star Schema" (creating Fact and Dimension tables).
+5. **`05_business_analysis.sql`** — A set of SQL queries to extract business metrics (e.g., loan analysis, client transaction activity).
 
-## ⚙️ Запуск проекта
+## ⚙️ How to Run
 
-Проект использует Docker для быстрого развертывания базы данных.
+The project uses Docker for quick database deployment.
 
-1. Клонируйте репозиторий:
+1. Clone the repository:
    ```bash
    git clone https://github.com/Darmanchev/banking-data-warehouse.git
    cd banking-data-warehouse
    ```
-2. Поднимите инфраструктуру базы данных через Docker Compose:
+2. Spin up the database infrastructure via Docker Compose:
    ```bash
    docker-compose up -d
    ```
-3. Выполните SQL-скрипты из папки `sql/` в указанном порядке для развертывания DWH и проведения анализа.
+3. Execute the SQL scripts from the `sql/` folder in the specified order to deploy the DWH and perform analysis.
 
 ---
-*Проект демонстрирует навыки построения архитектуры хранилищ данных и глубокое понимание SQL.* 📊
+*This project demonstrates skills in building data warehouse architectures and a deep understanding of SQL.* 📊
